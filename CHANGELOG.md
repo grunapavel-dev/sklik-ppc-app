@@ -14,6 +14,13 @@ Přispěl grunapavel-dev. Nálezy z práce na účtech (říjen a listopad 2026)
 - **OPRAVENO: `shop-items --product-detail` vypisoval `cpcToWin`.** Podle specifikace je to naše CPC na kartě produktu po modifikátoru pro desktop, ne CPC potřebná k výhře (na 30 položkách přesně `maxCpcSearch × 1,2` při modifikátoru +20 %). Sloupec se teď jmenuje `detailCpc`.
 - `docs/api-notes.md`: změny Fénixu 1.35.0-1.41.0 (mimo jiné `regions: null` maže geotargeting, update kampaně odmítá `null` u vybraných polí, token pro službu `sklik`).
 
+## [Nevydáno] — opravy `api.limits` s `--user-id` a `ad-update` u nativních reklam
+
+Přispěl grunapavel-dev.
+
+- **OPRAVENO: `api.limits` se volá bez `userId`.** Limity patří přihlášení a s `--user-id` spravovaného účtu API vracelo `400`. Selhalo tím `api-limits` a chybová hláška z kontroly limitů se dostala i do výstupu `--json` jiných příkazů. Teď se limity čtou bez `userId` a selhání výstup nezmění, CLI pojede s výchozími limity.
+- **OPRAVENO: `ad-update --status` u nativních (kombinovaných) reklam.** API bez typu reklamy vracelo `406 not_allowed_for_campaign_type`. Příkaz si typ nejdřív načte a pošle ho se stavem (u dynamických bannerů jako `dynamicBanner`); obrázkový banner odmítne s odkazem na `banner-update`.
+
 ## [1.13.0] — 2026-11-06 — SEM konverze přes Fénix (`sem-*`) a kombinace publik (`retargeting-combination*`)
 
 Obojí přispěl grunapavel-dev (PR #10 a #11, nabídka v issue #8).
