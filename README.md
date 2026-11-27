@@ -374,7 +374,7 @@ Drak umí negativa na kampani jen zapsat, ne přečíst, a není jasné, jestli 
 
 | Příkaz | Klíčové přepínače |
 |--------|-------------------|
-| `retargeting` | `--json` |
+| `retargeting` | `--detail` (velikost publika, délka členství, podmínky URL), `--json` |
 | `retargeting-create` | `--name`, `--membership` (dny), `--description`, `--use-historic`, `--take-all-users`, `--conditions-json` (tvar: `[{"conditions":[{"type":"contains","value":"/dekujeme"}]}]`), `--json` |
 | `lookalike-create` | `--name`, `--source-list-id`, `--accuracy` (low/medium/high, výchozí medium), `--description`, `--json`. Modelování běží, jen když je zdrojový i lookalike seznam napojený na aktivní sestavu |
 | `retargeting-update` | `--list-id`, `--name`, `--membership`, `--description`, `--json` |
@@ -385,6 +385,8 @@ Drak umí negativa na kampani jen zapsat, ne přečíst, a není jasné, jestli 
 | `retargeting-exclude` | `--list-id`, `--campaign-id` **nebo** `--group-id`, `--json`. Vyloučí publikum (negativní retargeting) |
 | `retargeting-exclude-remove` | `--list-id`, `--campaign-id`/`--group-id`, `--confirm`, `--json` |
 | `retargeting-excluded` | `--campaign-id`/`--group-id` (bez nich vše na obou úrovních), `--json` |
+
+> Velikost publika (`--detail`) API vrací jen u běžných seznamů. DRTG seznamy návštěvníků produktů a seznamy z SEM konverzí v API vůbec nejsou, ty ukáže jen webový Sklik.
 
 > Publikum jde napojit jen na sestavy **obsahových** kampaní. Pokus o napojení **smazaného** seznamu vrací `406 Bad values` bez bližší diagnostiky, zkontroluj `deleted` ve výpisu `retargeting --json`.
 > **Vyloučení publika** (`retargeting-exclude`) funguje na úrovni kampaně i sestavy, typicky „vyluč stávající zákazníky z akviziční kampaně“. Na rozdíl od napojení funguje i na search kampaních.
