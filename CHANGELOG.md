@@ -21,6 +21,12 @@ Přispěl grunapavel-dev.
 - **OPRAVENO: `api.limits` se volá bez `userId`.** Limity patří přihlášení a s `--user-id` spravovaného účtu API vracelo `400`. Selhalo tím `api-limits` a chybová hláška z kontroly limitů se dostala i do výstupu `--json` jiných příkazů. Teď se limity čtou bez `userId` a selhání výstup nezmění, CLI pojede s výchozími limity.
 - **OPRAVENO: `ad-update --status` u nativních (kombinovaných) reklam.** API bez typu reklamy vracelo `406 not_allowed_for_campaign_type`. Příkaz si typ nejdřív načte a pošle ho se stavem (u dynamických bannerů jako `dynamicBanner`); obrázkový banner odmítne s odkazem na `banner-update`.
 
+## [Nevydáno] — `budget-check`: kampaně omezené denním rozpočtem
+
+Přispěl grunapavel-dev.
+
+- **NOVÉ: `budget-check`** najde kampaně omezené denním rozpočtem z výdeje proti rozpočtu: výdej ≥ `--threshold` % rozpočtu (výchozí 90) aspoň `--min-days` dní (2) z posledních `--days` (7, okno končí včerejškem). Webový Sklik ukazuje štítek „Nízký rozpočet“, API ho nevrací a `exhaustedBudgetShare` / `missImpressions` můžou u kampaní na stropu hlásit 0 (ověřeno živě). Kampaně se sdíleným rozpočtem se sčítají. Den nad 130 % rozpočtu značí, že se rozpočet v okně měnil (API nezná jeho historii).
+
 ## [1.13.0] — 2026-11-06 — SEM konverze přes Fénix (`sem-*`) a kombinace publik (`retargeting-combination*`)
 
 Obojí přispěl grunapavel-dev (PR #10 a #11, nabídka v issue #8).
