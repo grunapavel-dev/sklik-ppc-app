@@ -385,7 +385,7 @@ _ITEM_SORT_KEYS = {"cost": "totalMoney", "value": "conversionValue", "clicks": "
 
 def cmd_nakupy_item_stats(args: argparse.Namespace) -> None:
     """Per-product statistics: which items cost money without converting."""
-    premise = fenix.resolve_premise(args.premise_id)
+    premise = _premise(args)
     date_to = args.date_to or datetime.now().strftime("%Y-%m-%d")
     date_from = args.date_from or (datetime.strptime(date_to, "%Y-%m-%d")
                                    - timedelta(days=29)).strftime("%Y-%m-%d")
