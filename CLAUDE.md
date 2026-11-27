@@ -58,6 +58,7 @@ CLI accepts/displays **CZK**; the API uses haléře (100 = 1 Kč). Conversion is
 - **Conversions:** `conversions`, `conversion-types`, `conversion-create/update/remove`
 - **Retargeting:** `retargeting`, `retargeting-create/update/remove`, **`retargeting-attach/detach`** (audience ↔ group), `retargeting-attached`, **`retargeting-exclude`** (+`-remove`) — negative retargeting at campaign OR group level, `retargeting-excluded`
 - **Retargeting combinations:** `retargeting-combinations`, `retargeting-combination-create/update/remove/attach/detach`, `retargeting-combinations-attached` — lists joined with and/or/not (`--and/--or/--not`, each flag one list group, groups ANDed); not returned by `retargeting`; excluded with `retargeting-exclude --list-id <combination ID>`
+- **E-mail audiences:** `retargeting-email-terms`, `retargeting-emails`, `retargeting-email-create/update/add/remove-emails/clear` (customer e-mail lists; addresses are normalised, de-duplicated, sent in batches of 1000 and **never printed**, only counted; writes need the e-mail retargeting terms accepted in the web UI)
 - **Banners:** `banner-formats`, `banners`, `banner-create`, `banner-download`, `banner-update`, `banner-remove`, `banner-restore`
 - **Placements:** `placements`, `placement-create/remove`, `placements-excluded`, `placement-exclude` (+`-remove`/`-restore`) — negative placements
 - **Display targeting:** `targeting-categories`, `targeting`, `targeting-add`, `targeting-exclude`, `targeting-remove`, `targeting-restore` — unified `--type interest/theme/intend`
