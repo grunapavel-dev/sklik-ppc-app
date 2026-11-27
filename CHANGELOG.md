@@ -40,6 +40,12 @@ Přispěl grunapavel-dev.
 
 - **NOVÉ: `retargeting --detail`** doplní k seznamům velikost publika (`users`), délku členství a podmínky URL přes `retargeting.lists.get` (po 100 ID). `retargeting.lists.list` velikost nevrací. DRTG seznamy návštěvníků produktů a seznamy z SEM konverzí API nevrací vůbec, jejich velikost ukáže jen webový Sklik.
 
+## [Nevydáno] — Nákupy bez `premiseId` u účtu s jedním obchodem
+
+Přispěl grunapavel-dev.
+
+- **Nákupy příkazy** (`feed-status`, `feed-diagnostics`, `nakupy-campaigns`, `nakupy-stats`, `shop-items`) si bez `--premise-id` a bez `SKLIK_FENIX_PREMISE` zjistí obchod samy ze Zboží kampaně účtu. Má-li účet obchodů víc, chyba je vypíše i s názvy kampaní. Hodí se hlavně s `--user-id`, kde jedno výchozí `SKLIK_FENIX_PREMISE` na přihlášení nesedí na všechny spravované účty.
+
 ## [1.13.0] — 2026-11-06 — SEM konverze přes Fénix (`sem-*`) a kombinace publik (`retargeting-combination*`)
 
 Obojí přispěl grunapavel-dev (PR #10 a #11, nabídka v issue #8).
