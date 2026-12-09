@@ -158,7 +158,7 @@ Příkazy se spouští přes `run.sh` (sám aktivuje venv):
 **Konvence napříč CLI:**
 
 - **Ceny v CZK**: CLI přijímá i zobrazuje koruny; na haléře (×100) převádí samo.
-- **`--json`**: strojově čitelný výstup (použij při parsování).
+- **`--json`**: strojově čitelný výstup (použij při parsování). Funguje za příkazem i před ním (`--json campaigns`).
 - **`--confirm`**: povinný u všech mazacích operací (`*-remove`).
 - Filtry `--campaign-id` / `--group-id` / `--status` se aplikují na straně klienta (API je v restriction nepodporuje).
 - Výchozí rozsah statistik je posledních 30 dní.
@@ -167,7 +167,7 @@ Příkazy se spouští přes `run.sh` (sám aktivuje venv):
 
 | Příkaz | Popis |
 |--------|-------|
-| `account` | Info o účtu, zůstatek peněženky, spravované účty |
+| `account` | Info o účtu, zůstatek peněženky, spravované účty; s `--user-id` údaje spravovaného účtu (vybrané ze spravovaných účtů loginu) |
 | `api-limits` | Reálné API limity účtu (rate/batch/hodnotové rozsahy) + živé lokální využití request-budgetu; `--json` |
 | `credit` | Zůstatek kreditu peněženky v Kč (bez DPH i s DPH), i pro spravované účty; `--json` |
 | `regions` | Číselník ID regionů pro `--regions` cílení; `--json` |
@@ -378,7 +378,7 @@ Drak umí negativa na kampani jen zapsat, ne přečíst, a není jasné, jestli 
 | `retargeting-create` | `--name`, `--membership` (dny), `--description`, `--use-historic`, `--take-all-users`, `--conditions-json` (tvar: `[{"conditions":[{"type":"contains","value":"/dekujeme"}]}]`), `--json` |
 | `lookalike-create` | `--name`, `--source-list-id`, `--accuracy` (low/medium/high, výchozí medium), `--description`, `--json`. Modelování běží, jen když je zdrojový i lookalike seznam napojený na aktivní sestavu |
 | `retargeting-update` | `--list-id`, `--name`, `--membership`, `--description`, `--json` |
-| `retargeting-remove` | `--list-id`, `--confirm`, `--json` |
+| `retargeting-remove` | `--list-id`, `--confirm`, `--rename-first` (před smazáním přejmenuje na „ZRUŠENO <název>“, smazané publikum jinak název dál blokuje), `--json` |
 | `retargeting-attach` | `--list-id`, `--group-id`, `--json`. Napojí publikum na sestavu jako cílení |
 | `retargeting-detach` | `--list-id`, `--group-id`, `--confirm`, `--json` |
 | `retargeting-attached` | `--group-id` (bez něj všechny sestavy), `--json`. Co je kde napojené |
@@ -504,7 +504,7 @@ Seznam Nákupy (dřív Zboží.cz): feed, diagnostika položek, modifikátory na
 |--------|-------------------|
 | `feed-status` | `--premise-id`, `--json`. ID a URL feedu, poslední úspěšný import, limit stahování za den. Přístupové klíče v URL (`hash`, `token`, `key`, `password`…) jsou skryté jako `***`, i v `--json` |
 | `feed-diagnostics` | `--premise-id`, `--json`. Zdraví nabídek: OK / chyba / neviditelné / „lze vylepšit“ / bez kategorie |
-| `nakupy-campaigns` | `--premise-id`, `--json`. Nákupní kampaně + modifikátory nabídek (web / zařízení / typ aukce) |
+| `nakupy-campaigns` | `--premise-id`, `--json`. Nákupní kampaně + modifikátory nabídek (web / zařízení / typ aukce; `offer` = v rozhraní „Vyhledávání“, `detail` = „Produkt - doporučené“) |
 | `nakupy-stats` | `--date-from`, `--date-to`, `--split "webType,deviceType,productType,conversionId"`, `--by-category`, `--granularity`, `--premise-id`, `--json` |
 | `shop-items` | `--premise-id`, `--all`, `--limit`, `--unpaired`/`--paired`, `--item-id "A,B"`, `--product-detail` (pozice v aukci + `detailCpc` = naše CPC na kartě produktu po modifikátoru pro desktop, ne CPC potřebná k výhře), `--search-info`, `--json` |
 | `nakupy-item-stats` | `--date-from`, `--date-to` (výchozí 30 dní), `--sort` (cost/value/clicks/conversions/impressions), `--limit` (výchozí 30, 0 = vše), `--only-converting`, `--no-conversion-cost KČ` (položky bez konverze s náklady aspoň KČ), `--premise-id`, `--json`. Výkon po jednotlivých produktech: co utrácí bez konverze |

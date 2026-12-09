@@ -2,6 +2,13 @@
 
 Verze aplikace je v `sklik/__init__.py` (`__version__`, SemVer). Formát vychází z [Keep a Changelog](https://keepachangelog.com/). Datum je vydání dané verze.
 
+## [Nevydáno] — `account --user-id`, `--json` před příkazem, `retargeting-remove --rename-first`, typy aukce v `nakupy-campaigns`
+
+- **Opraveno: `account --user-id` končil chybou 400** („Struct user cannot contain field 'userId'“). `client.get` se teď volá za login a spravovaný účet se vybere ze `foreignAccounts`; když tam není, příkaz skončí srozumitelnou chybou.
+- `--json` funguje i před příkazem (`sklik_cli.py --json campaigns`), dřív to argparse odmítl.
+- `retargeting-remove --rename-first`: před smazáním publikum přejmenuje na „ZRUŠENO <název>“. Smazané publikum jinak název dál blokuje (`406 retargeting_list_name_unique`).
+- `nakupy-campaigns` u typu aukce ukazuje i název z rozhraní: `offer` = „Vyhledávání“, `detail` = „Produkt - doporučené“ (ověřeno na jednom účtu 8. 12. 2026).
+
 ## [Nevydáno] — síť u vylučujících slov, statistiky sestavy, `placement-stats`, kontrola textu reklam
 
 Přispěl grunapavel-dev. Nálezy z práce na účtech (říjen a listopad 2026) a změny Fénixu 1.35.0-1.41.0.
